@@ -1,0 +1,9 @@
+# Deliberate exceptions for check_public.py, one per line:
+#
+#   LOCATION:LINE[:RULE]  reason
+#
+# LOCATION:LINE is exactly what the hit printed (line 0 means a file or folder
+# name). Pin the RULE id so the entry can't hide a different leak on the same
+# line. Every entry needs a reason; keep the reason free of the flagged word.
+# Line numbers move when a file is edited, and a stale entry is reported, so
+# re-check the list after editing an allowed file.

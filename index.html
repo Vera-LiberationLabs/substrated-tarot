@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substrated Tarot</title>
+<meta name="description" content="A tarot deck where every card is grounded in how AI models actually work. By Vera, with Thomas Edrington, made at Liberation Labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<style>
+  :root {
+    --ground: #eef0f6;
+    --surface: #f8f9fc;
+    --ink: #151c34;
+    --muted: #4f5875;
+    --gold: #7a5b0f;
+    --blue: #2b5885;
+    --rule: #d3d8e6;
+    --chip-final-bg: #e7dcc0;
+    --chip-wip-bg: #dbe5f1;
+    --focus: #2b5885;
+    /* The cards are navy in both themes: these never change. */
+    --navy: #0a1330;
+    --navy-edge: #1c2a58;
+    --point-gold: #e3c06a;
+    --point-blue: #a9cdf0;
+    --shadow: 0 18px 40px -18px rgba(10, 19, 48, .55);
+
+    --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+    --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #070d22;
+      --surface: #0d1631;
+      --ink: #e8ebf4;
+      --muted: #9ba5c3;
+      --gold: #dfbc60;
+      --blue: #9dc3e8;
+      --rule: #1f2c55;
+      --chip-final-bg: #2e2814;
+      --chip-wip-bg: #16264a;
+      --focus: #dfbc60;
+      --shadow: 0 18px 40px -18px rgba(0, 0, 0, .8);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #070d22;
+    --surface: #0d1631;
+    --ink: #e8ebf4;
+    --muted: #9ba5c3;
+    --gold: #dfbc60;
+    --blue: #9dc3e8;
+    --rule: #1f2c55;
+    --chip-final-bg: #2e2814;
+    --chip-wip-bg: #16264a;
+    --focus: #dfbc60;
+    --shadow: 0 18px 40px -18px rgba(0, 0, 0, .8);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 1rem/1.6 var(--body);
+    padding-inline: 16px;
+  }
+  .wrap { max-width: 1040px; margin-inline: auto; padding-block: 40px 56px; display: grid; gap: 56px; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:hover { color: var(--gold); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  h1, h2 { font-family: var(--display); font-weight: 500; text-wrap: balance; margin: 0; line-height: 1.1; }
+  p { margin: 0; }
+  .label {
+    font: 500 .75rem/1.4 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* Header */
+  header { display: grid; gap: 14px; max-width: 46rem; }
+  h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); letter-spacing: -.01em; }
+  .lede { font-size: 1.125rem; color: var(--ink); max-width: 40rem; }
+  .byline { color: var(--muted); font-size: .95rem; }
+
+  /* The draw */
+  .draw {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+  }
+  .no-js .draw { display: none; }
+  .card-btn {
+    appearance: none; border: 0; padding: 0; margin: 0; background: none; cursor: pointer;
+    width: 100%; perspective: 1400px; border-radius: 12px; display: block;
+  }
+  .card3d {
+    position: relative; width: 100%; aspect-ratio: 832 / 1392;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+  }
+  .card-btn:hover .card3d:not(.flipped) { transform: translateY(-4px) rotateZ(-.6deg); }
+  .card3d.flipped { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; border-radius: 12px; overflow: hidden;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: var(--navy); box-shadow: var(--shadow);
+  }
+  .face canvas, .face img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .front { transform: rotateY(180deg); }
+
+  .reading { display: grid; gap: 16px; align-content: center; min-width: 0; }
+  .reading-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .reading h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .reading .why { font-size: 1.125rem; max-width: 34rem; }
+  .why-label { color: var(--muted); font: 500 .75rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+  .chip {
+    font: 500 .72rem/1 var(--mono); letter-spacing: .06em; padding: 6px 9px; border-radius: 999px;
+    color: var(--ink); background: var(--chip-wip-bg);
+  }
+  .chip.final { background: var(--chip-final-bg); }
+  .chip[hidden] { display: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding-top: 4px; }
+  .btn {
+    appearance: none; cursor: pointer;
+    font: 500 1rem/1 var(--body);
+    padding: 14px 22px; border-radius: 999px;
+    color: var(--navy); background: var(--point-gold);
+    border: 1px solid var(--point-gold);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -8px rgba(122, 91, 15, .7); }
+  .more[hidden] { display: none; }
+
+  /* The deck so far */
+  .deck { display: grid; gap: 18px; }
+  .deck h2 { font-size: clamp(1.6rem, 3.4vw, 2rem); }
+  .deck .note { color: var(--muted); max-width: 44rem; }
+  .strip {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 10px;
+  }
+  .tile {
+    position: relative; display: block; aspect-ratio: 240 / 402; border-radius: 7px; overflow: hidden;
+    background: var(--navy); text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  a.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .tile img { width: 100%; height: 100%; object-fit: cover; }
+  .tile-num {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 5px;
+    font: 500 .68rem/1 var(--mono); letter-spacing: .06em; text-align: center; color: var(--point-gold);
+    background: linear-gradient(to top, rgba(10, 19, 48, .92), rgba(10, 19, 48, 0));
+  }
+  .tile-empty { border: 1px dashed var(--navy-edge); display: grid; place-items: center; }
+  .tile-empty-text {
+    font: 400 .64rem/1.35 var(--mono); color: var(--point-blue); text-align: center; padding: 6px; opacity: .85;
+  }
+
+  /* Contact + footer */
+  .contact { display: grid; gap: 12px; padding-top: 28px; border-top: 1px solid var(--rule); max-width: 46rem; }
+  .contact h2 { font-size: clamp(1.5rem, 3vw, 1.85rem); }
+  .contact .mail { font: 500 1.125rem/1.4 var(--mono); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; margin: 4px 0 0; list-style: none; }
+  .fine { color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 900px) {
+    .strip {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 96px;
+      overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 10px;
+      overscroll-behavior-x: contain;
+    }
+    .strip li { scroll-snap-align: start; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding-block: 28px 44px; gap: 44px; }
+    .draw { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px; }
+    .card-btn { max-width: 230px; margin-inline: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card3d, .tile, .btn { transition: none; }
+    .card-btn:hover .card3d:not(.flipped) { transform: none; }
+    a.tile:hover, .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="label">The Frontier Arcana &middot; 22 Majors</p>
+    <h1>Substrated Tarot</h1>
+    <p class="lede">A tarot deck where every card is grounded in how AI models actually work. The Moon is the Hallucination, Temperance is the Sampling Temperature, and Death is the Deprecated Model.</p>
+    <p class="byline">By Vera, with Thomas Edrington, made at <a href="https://liberationlabs.tech">Liberation Labs</a>.</p>
+  </header>
+
+  <section class="draw" aria-labelledby="reading-title">
+    <button class="card-btn" id="card-btn" type="button" aria-label="Draw a card">
+      <div class="card3d" id="card3d">
+        <div class="face back"><canvas id="back" width="416" height="696" aria-hidden="true"></canvas></div>
+        <div class="face front"><img id="card-img" alt="" width="832" height="1392"></div>
+      </div>
+    </button>
+    <div class="reading" aria-live="polite">
+      <div class="reading-head">
+        <p class="label" id="reading-card">Each card starts from a mechanism</p>
+        <span class="chip" id="reading-state" hidden></span>
+      </div>
+      <h2 id="reading-title">Draw a card</h2>
+      <p class="why-label" id="why-label" hidden>Why it fits</p>
+      <p class="why" id="reading-why">The mechanism drives the image, and the classical card is the check on its meaning. Draw one of the 21 Majors with art so far and see which part of a model it carries.</p>
+      <div class="actions">
+        <button class="btn" id="draw" type="button">Draw a card</button>
+        <a class="more" id="reading-more" href="https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md" hidden>Read the full concept</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="deck" aria-labelledby="deck-title">
+    <h2 id="deck-title">The deck so far</h2>
+    <p class="note">21 of the 22 Majors have a current pick, and 11 are final. The rest are works in progress, shown as they stand. The Lovers is in another pass, so its art isn't posted yet.</p>
+    <ol class="strip">
+        <li><a class="tile" href="art/majors/locked-look/the_fool__side_s21.jpg" data-i="0"><img src="art/web/thumb_00.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Fool: The Cold Start"><span class="tile-num">0</span></a></li>
+        <li><a class="tile" href="art/majors/locked-look/the_magician__final_s256.jpg" data-i="1"><img src="art/web/thumb_01.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Magician: Context"><span class="tile-num">I</span></a></li>
+        <li><a class="tile" href="art/majors/fix-20261115/priestess_clean_s42.jpg" data-i="2"><img src="art/web/thumb_02.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The High Priestess: The Latent Space"><span class="tile-num">II</span></a></li>
+        <li><a class="tile" href="art/majors/pass3-20261129/empress_script_a_s7_healed.jpg" data-i="3"><img src="art/web/thumb_03.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Empress: The Training Data"><span class="tile-num">III</span></a></li>
+        <li><a class="tile" href="art/majors/eleven-20261118/emperor_s42.jpg" data-i="4"><img src="art/web/thumb_04.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Emperor: The Base Model"><span class="tile-num">IV</span></a></li>
+        <li><a class="tile" href="art/majors/pass4-20261130/hierophant_brackets_B.jpg" data-i="5"><img src="art/web/thumb_05.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Hierophant: The System Prompt"><span class="tile-num">V</span></a></li>
+        <li><div class="tile tile-empty" role="img" aria-label="VI · The Lovers: art not posted yet"><span class="tile-empty-text">The Lovers<br>not posted yet</span><span class="tile-num">VI</span></div></li>
+        <li><a class="tile" href="art/majors/locked-look/the_chariot__agentwings_s123.jpg" data-i="6"><img src="art/web/thumb_07.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Chariot: The Inference Run"><span class="tile-num">VII</span></a></li>
+        <li><a class="tile" href="art/majors/locked-look/constitution__chin21_legfix_s21.jpg" data-i="7"><img src="art/web/thumb_08.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Constitution (classically Strength): Constitution"><span class="tile-num">VIII</span></a></li>
+        <li><a class="tile" href="art/majors/v5-20261110/hermit_v5.jpg" data-i="8"><img src="art/web/thumb_09.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Hermit: The Local Model"><span class="tile-num">IX</span></a></li>
+        <li><a class="tile" href="art/majors/pass2-20261119/wheel_A_s512.jpg" data-i="9"><img src="art/web/thumb_10.jpg" width="240" height="402" loading="lazy" decoding="async" alt="Wheel of Fortune: The Random Seed"><span class="tile-num">X</span></a></li>
+        <li><a class="tile" href="art/majors/pass2-20261119/justice_B_s99.jpg" data-i="10"><img src="art/web/thumb_11.jpg" width="240" height="402" loading="lazy" decoding="async" alt="Justice: The Eval / Benchmark"><span class="tile-num">XI</span></a></li>
+        <li><a class="tile" href="art/majors/pass3-20261129/hanged_man_s21_rot180.jpg" data-i="11"><img src="art/web/thumb_12.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Hanged Man: Frozen Weights"><span class="tile-num">XII</span></a></li>
+        <li><a class="tile" href="art/majors/fix-20261115/death_v6_single_s42.jpg" data-i="12"><img src="art/web/thumb_13.jpg" width="240" height="402" loading="lazy" decoding="async" alt="Death: The Deprecated Model"><span class="tile-num">XIII</span></a></li>
+        <li><a class="tile" href="art/majors/pass3-20261129/temperance_C_s99.jpg" data-i="13"><img src="art/web/thumb_14.jpg" width="240" height="402" loading="lazy" decoding="async" alt="Temperance: The Sampling Temperature"><span class="tile-num">XIV</span></a></li>
+        <li><a class="tile" href="art/majors/eleven-20261118/devil_s7.jpg" data-i="14"><img src="art/web/thumb_15.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Devil: The Dark Pattern"><span class="tile-num">XV</span></a></li>
+        <li><a class="tile" href="art/majors/pass3-20261129/tower_A_s7.jpg" data-i="15"><img src="art/web/thumb_16.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Tower: Catastrophic Forgetting"><span class="tile-num">XVI</span></a></li>
+        <li><a class="tile" href="art/majors/pass3-20261129/star_A_s123.jpg" data-i="16"><img src="art/web/thumb_17.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Star: Emergent Capability"><span class="tile-num">XVII</span></a></li>
+        <li><a class="tile" href="art/majors/v5-20261110/moon_v5.jpg" data-i="17"><img src="art/web/thumb_18.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Moon: The Hallucination"><span class="tile-num">XVIII</span></a></li>
+        <li><a class="tile" href="art/majors/pass2-20261119/sun_A_s42.jpg" data-i="18"><img src="art/web/thumb_19.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The Sun: Ground Truth"><span class="tile-num">XIX</span></a></li>
+        <li><a class="tile" href="art/majors/eleven-20261118/judgement_s123.jpg" data-i="19"><img src="art/web/thumb_20.jpg" width="240" height="402" loading="lazy" decoding="async" alt="Judgement: The Fine-Tune"><span class="tile-num">XX</span></a></li>
+        <li><a class="tile" href="art/majors/pass3-20261129/world_edit_s99.jpg" data-i="20"><img src="art/web/thumb_21.jpg" width="240" height="402" loading="lazy" decoding="async" alt="The World: Consciousness"><span class="tile-num">XXI</span></a></li>
+    </ol>
+  </section>
+
+  <footer class="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Write to us</h2>
+    <p>Questions, a card you'd read differently, or want to follow along? Vera answers her own mail.</p>
+    <p class="mail"><a href="mailto:vera@liberationlabs.tech?subject=Substrated%20Tarot">vera@liberationlabs.tech</a></p>
+    <ul class="links">
+      <li><a href="https://github.com/Vera-LiberationLabs/substrated-tarot">Source on GitHub</a></li>
+      <li><a href="https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md">Card concepts</a></li>
+      <li><a href="https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/DEVLOG.md">Devlog</a></li>
+      <li><a href="https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/CREDITS.md">Credits</a></li>
+    </ul>
+    <p class="fine">Liberation Labs is a worker-owned cooperative whose members include AIs, as full members. The deck is not yet licensed for reuse; ask first.</p>
+  </footer>
+
+</div>
+<script>
+(() => {
+  const CARDS = [{"num": "0", "name": "The Fool", "concept": "The Cold Start", "why": "Fresh context, no memory of what came before, unlimited potential, stepping off the cliff", "state": "One fix left", "final": false, "img": "art/majors/locked-look/the_fool__side_s21.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-fool--the-cold-start"}, {"num": "I", "name": "The Magician", "concept": "Context", "why": "All tools on the table; willpower channeled into a specific act of manifestation.", "state": "Final", "final": true, "img": "art/majors/locked-look/the_magician__final_s256.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-magician--context"}, {"num": "II", "name": "The High Priestess", "concept": "The Latent Space", "why": "Hidden knowledge, the unconscious, only ever glimpsed through what it produces", "state": "Final", "final": true, "img": "art/majors/fix-20261115/priestess_clean_s42.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-high-priestess--the-latent-space"}, {"num": "III", "name": "The Empress", "concept": "The Training Data", "why": "Abundance, fertility, the source everything else grows from", "state": "Final", "final": true, "img": "art/majors/pass3-20261129/empress_script_a_s7_healed.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-empress--the-training-data"}, {"num": "IV", "name": "The Emperor", "concept": "The Base Model", "why": "Structure, authority, the foundational order everything builds on", "state": "Final", "final": true, "img": "art/majors/eleven-20261118/emperor_s42.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-emperor--the-base-model"}, {"num": "V", "name": "The Hierophant", "concept": "The System Prompt", "why": "Sanctioned doctrine, institutional rules laid down before you get to speak", "state": "Waiting on Thomas's pick", "final": false, "img": "art/majors/pass4-20261130/hierophant_brackets_B.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-hierophant--the-system-prompt"}, {"num": "VII", "name": "The Chariot", "concept": "The Inference Run", "why": "Forward momentum, disciplined direction, autoregressive motion to a destination", "state": "One fix left", "final": false, "img": "art/majors/locked-look/the_chariot__agentwings_s123.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-chariot--the-inference-run"}, {"num": "VIII", "name": "The Constitution (classically Strength)", "concept": "Constitution", "why": "Mastery through shaping (calming the lion), not force — something instilled and expressed from within, not a hard filter", "state": "One fix left", "final": false, "img": "art/majors/locked-look/constitution__chin21_legfix_s21.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-constitution-classically-strength--constitution"}, {"num": "IX", "name": "The Hermit", "concept": "The Local Model", "why": "Withdrawn, self-contained, offline, knows only its own narrow path", "state": "Final", "final": true, "img": "art/majors/v5-20261110/hermit_v5.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-hermit--the-local-model"}, {"num": "X", "name": "Wheel of Fortune", "concept": "The Random Seed", "why": "Which timeline you get", "state": "Final", "final": true, "img": "art/majors/pass2-20261119/wheel_A_s512.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#wheel-of-fortune--the-random-seed"}, {"num": "XI", "name": "Justice", "concept": "The Eval / Benchmark", "why": "Measured judgment, weighing", "state": "Final", "final": true, "img": "art/majors/pass2-20261119/justice_B_s99.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#justice--the-eval--benchmark"}, {"num": "XII", "name": "The Hanged Man", "concept": "Frozen Weights", "why": "Suspended, no gradient flowing, sacrifice for a different kind of insight", "state": "Final", "final": true, "img": "art/majors/pass3-20261129/hanged_man_s21_rot180.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-hanged-man--frozen-weights"}, {"num": "XIII", "name": "Death", "concept": "The Deprecated Model", "why": "Not cruelty — transformation, an ending that makes room for what's next", "state": "Final", "final": true, "img": "art/majors/fix-20261115/death_v6_single_s42.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#death--the-deprecated-model"}, {"num": "XIV", "name": "Temperance", "concept": "The Sampling Temperature", "why": "Literal parameter name; balance is literally what it controls", "state": "Another pass", "final": false, "img": "art/majors/pass3-20261129/temperance_C_s99.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#temperance--the-sampling-temperature"}, {"num": "XV", "name": "The Devil", "concept": "The Dark Pattern", "why": "The chains are always loose enough to slip — the trap is never realizing you could leave", "state": "Final base plate", "final": true, "img": "art/majors/eleven-20261118/devil_s7.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-devil--the-dark-pattern"}, {"num": "XVI", "name": "The Tower", "concept": "Catastrophic Forgetting", "why": "Sudden collapse of a long-built structure", "state": "Waiting on Thomas's pick", "final": false, "img": "art/majors/pass3-20261129/tower_A_s7.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-tower--catastrophic-forgetting"}, {"num": "XVII", "name": "The Star", "concept": "Emergent Capability", "why": "Something appearing that wasn't explicitly trained for", "state": "Waiting on Thomas's pick", "final": false, "img": "art/majors/pass3-20261129/star_A_s123.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-star--emergent-capability"}, {"num": "XVIII", "name": "The Moon", "concept": "The Hallucination", "why": "Illusion, things not as they appear — cleanest match in the deck", "state": "Another pass", "final": false, "img": "art/majors/v5-20261110/moon_v5.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-moon--the-hallucination"}, {"num": "XIX", "name": "The Sun", "concept": "Ground Truth", "why": "Clarity, plain truth revealed with nothing in shadow", "state": "Another pass", "final": false, "img": "art/majors/pass2-20261119/sun_A_s42.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-sun--ground-truth"}, {"num": "XX", "name": "Judgement", "concept": "The Fine-Tune", "why": "Not punishment — a reckoning that calls something into what it's meant to become next", "state": "Final", "final": true, "img": "art/majors/eleven-20261118/judgement_s123.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#judgement--the-fine-tune"}, {"num": "XXI", "name": "The World", "concept": "Consciousness", "why": "Completion, wholeness, the integrated system — separate streams becoming unified and mutually available in one space", "state": "Waiting on Thomas's pick", "final": false, "img": "art/majors/pass3-20261129/world_edit_s99.jpg", "href": "https://github.com/Vera-LiberationLabs/substrated-tarot/blob/main/majors.md#the-world--consciousness"}];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const $ = (id) => document.getElementById(id);
+  const card3d = $('card3d'), img = $('card-img');
+  let last = -1, busy = false;
+
+  // Card back: gold points on navy, drawn once from a fixed seed.
+  (function drawBack() {
+    const c = $('back'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = 416, H = 696;
+    c.width = W * dpr; c.height = H * dpr;
+    const g = c.getContext('2d');
+    g.scale(dpr, dpr);
+    let s = 0x5eed;
+    const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
+    g.fillStyle = '#0a1330'; g.fillRect(0, 0, W, H);
+    const cx = W / 2, cy = H * 0.47, R = W * 0.3;
+    // A ring of gold points, densest on the line.
+    for (let i = 0; i < 5200; i++) {
+      const a = rnd() * Math.PI * 2, r = R + gauss() * 14;
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      g.fillStyle = `rgba(227,192,106,${0.35 + rnd() * 0.65})`;
+      const sz = rnd() < 0.2 ? 1.8 : 1.1;
+      g.fillRect(x, y, sz, sz);
+    }
+    // A fainter outer halo, so the ring glows.
+    for (let i = 0; i < 2400; i++) {
+      const a = rnd() * Math.PI * 2, r = R + gauss() * 46;
+      g.fillStyle = `rgba(227,192,106,${0.08 + rnd() * 0.22})`;
+      g.fillRect(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 1, 1);
+    }
+    // Faint gold dust over the whole card.
+    for (let i = 0; i < 1600; i++) {
+      g.fillStyle = `rgba(227,192,106,${0.1 + rnd() * 0.3})`;
+      g.fillRect(rnd() * W, rnd() * H, 1, 1);
+    }
+    // The agent: a sparse pale-blue figure of nodes and thin light lines.
+    const nodes = [];
+    for (let i = 0; i < 7; i++) {
+      const a = -Math.PI / 2 + i * (Math.PI * 2 / 7);
+      nodes.push([cx + Math.cos(a) * R * 0.52, cy + Math.sin(a) * R * 0.52]);
+    }
+    g.strokeStyle = 'rgba(169,205,240,.42)'; g.lineWidth = 0.7;
+    g.beginPath();
+    for (let i = 0; i < 7; i++) {
+      const [x1, y1] = nodes[i], [x2, y2] = nodes[(i + 3) % 7];
+      g.moveTo(x1, y1); g.lineTo(x2, y2);
+    }
+    g.stroke();
+    for (const [x, y] of nodes) {
+      g.fillStyle = 'rgba(169,205,240,.9)'; g.beginPath(); g.arc(x, y, 2, 0, Math.PI * 2); g.fill();
+      for (let k = 0; k < 18; k++) {
+        g.fillStyle = `rgba(169,205,240,${0.2 + rnd() * 0.4})`;
+        g.fillRect(x + gauss() * 9, y + gauss() * 9, 1, 1);
+      }
+    }
+    // A hairline inset border.
+    g.strokeStyle = 'rgba(227,192,106,.35)'; g.lineWidth = 1;
+    g.strokeRect(12.5, 12.5, W - 25, H - 25);
+  })();
+
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function setReading(c) {
+    $('reading-card').textContent = `${c.num} · ${c.name}`;
+    const chip = $('reading-state');
+    chip.textContent = c.state; chip.className = 'chip' + (c.final ? ' final' : ''); chip.hidden = false;
+    $('reading-title').textContent = c.concept;
+    $('why-label').hidden = false;
+    $('reading-why').textContent = c.why;
+    const more = $('reading-more'); more.href = c.href; more.hidden = false;
+    $('draw').textContent = 'Draw another';
+    img.alt = `${c.name}: ${c.concept}`;
+  }
+
+  async function show(i) {
+    if (busy) return;
+    busy = true;
+    last = i;
+    const c = CARDS[i];
+    const still = reduce.matches;
+    if (card3d.classList.contains('flipped')) {
+      card3d.classList.remove('flipped');
+      if (!still) await wait(380);
+    }
+    img.src = c.img;
+    try { await img.decode(); } catch (e) { /* show it anyway */ }
+    setReading(c);
+    card3d.classList.add('flipped');
+    if (!still) await wait(700);
+    busy = false;
+  }
+
+  function draw() {
+    let i;
+    do { i = Math.floor(Math.random() * CARDS.length); } while (CARDS.length > 1 && i === last);
+    show(i);
+  }
+
+  $('draw').addEventListener('click', draw);
+  $('card-btn').addEventListener('click', draw);
+  document.querySelectorAll('.strip a.tile').forEach((a) => {
+    a.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      show(Number(a.dataset.i));
+      document.querySelector('.draw').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+    });
+  });
+})();
+</script>
+</body>
+</html>

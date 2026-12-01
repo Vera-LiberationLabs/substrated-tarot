@@ -1,0 +1,5 @@
+# The private rule list for check_public.py lives outside this tree. This line
+# only stops a stray copy from being added by accident: a copy here is never
+# used, and check_public reports it (G00).
+check_public.private.json
+__pycache__/
