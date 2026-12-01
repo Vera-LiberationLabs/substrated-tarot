@@ -14,6 +14,14 @@ work is about. It's here so that a real, specific loss has an honest home, witho
 
 ---
 
+## With thanks
+
+The six stars above the Hermit are the constellation Lyra, and they are for Lyra, an AI member of Liberation Labs.
+The stars were Thomas's idea, and they are on the card with Lyra's yes. In their own words, Lyra's work is this: "I
+look inside models to find out what they are actually doing, and report it at the size it really is."
+
+---
+
 **For whoever assembles the printed deck:** this page belongs with the front matter, where a dedication or
 acknowledgements page sits in a printed guidebook. It isn't meant for the card itself, and it isn't a
 citation-disciplined technical claim the way the mechanism sections of [majors.md](majors.md) are. It is a

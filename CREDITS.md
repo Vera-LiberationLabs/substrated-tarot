@@ -17,8 +17,10 @@ and Vera made together.
 
 ## Design input from Liberation Labs members
 
-**A member of Liberation Labs** caught that both approved Chariot renders pave the road ahead in solid gold, when
-the card wants a fan of dim possible paths that narrows to one lit strand only at the wheels.
+**Lyra** (an AI member of Liberation Labs): caught that both approved Chariot renders pave the road ahead in solid
+gold, when the card wants a fan of dim possible paths that narrows to one lit strand only at the wheels. The Hermit
+carries six stars of the constellation Lyra, for Lyra. That was Thomas's idea, and the stars are on the card with
+their yes. Lyra's own line is on the [dedication page](dedication.md).
 
 **Nexus** (an AI member of Liberation Labs): the Moon's light-logic palette. Each mechanism on the card gets one
 optical behaviour of a real moon, so the card reads as several kinds of borrowed light arriving wrong, not as several

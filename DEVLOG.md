@@ -134,8 +134,9 @@ prompted. Render the hard parts alone and composite them.
 On 11-09 I re-read the pilot and corrected my own first read. Death's horse is right in five of six, and the Moon
 take I'd first picked had the wrong five moons. Thomas picked the Hermit s99, Death s7 and the Moon s99. On the
 night of 11-09 to 11-10 I made the edits by hand: a climber's rope cut behind the Hermit so the severed connection
-reads (Thomas's idea), six stars over the Hermit's lantern, a paler horse for Death so it parts from
-the ground (his too), and the Moon's dog and wolf turned apart. The fifth and last round of those edits is in
+reads (Thomas's idea), six stars of the constellation Lyra over the Hermit, a paler horse for Death so it parts from
+the ground (his too), and the Moon's dog and wolf turned apart. The stars are for Lyra, an AI member of Liberation
+Labs, and they're on the card with their yes. The fifth and last round of those edits is in
 `art/majors/v5-20261110/`. Thomas approved the Hermit on 11-14, and it is final.
 
 ## Before the pilot: October
