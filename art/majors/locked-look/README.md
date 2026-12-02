@@ -12,7 +12,7 @@ These five cards were the first rendered in it.
 | VII The Chariot | `the_chariot__agentwings_s123`, `the_chariot__goldangel_s7`, `the_chariot__creatures_variant_s21` | **Both** agentwings s123 and goldangel s7 (Thomas, 10-08). The creature variant is out (11-02). |
 | VIII The Constitution (classically Strength) | `constitution__chin21_legfix_s21`, `constitution__jaws42_armfix_s21` | **chin21** with the legs fixed (Thomas, 11-02). One fix left: the kneeling left leg doubles the thigh past the hip. |
 
-**What still misses:** A Liberation Labs member caught on 11-17 that both Chariot renders pave the
+**What still misses:** Lyra, an AI member of Liberation Labs, caught on 11-17 that both Chariot renders pave the
 road ahead in solid gold. The card wants a fan of dim possible paths, brighter where more probable, narrowing to one
 lit strand only at the wheels, with only the road behind built. That fix is still to come.
 
