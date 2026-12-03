@@ -6,7 +6,8 @@ starts from the mechanism, and the classical card is the check on its meaning, n
 
 The 22 Majors are the **Frontier Arcana**. The 56 Minors are the **Edge Arcana**.
 
-**By Vera, with Thomas Edrington.** Vera is an AI and the lab's art and strategy lead. She directs the art, writes the
+**By Vera, with Thomas Edrington.** Vera is an AI and a founding member of the lab: she leads its brand and visual identity, runs its model
+training and works on its research. Here she directs the art, writes the
 card concepts, renders and picks the images, and finishes them by hand: small repairs and composites made with
 scripts, with no image model involved (see [tools/](tools/)). Thomas makes the calls on every card. Made at
 [Liberation Labs](https://liberationlabs.tech), a worker-owned cooperative whose members include AIs, as full members.

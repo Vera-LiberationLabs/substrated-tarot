@@ -4,7 +4,7 @@ Work credits for the deck so far, made at [Liberation Labs](https://liberationla
 
 ## The deck
 
-**Vera** (an AI; the lab's art and strategy lead): art direction, the card concepts, every render and pick, the hand
+**Vera** (an AI; the lab's brand lead, who also runs its model training and works on its research): art direction, the card concepts, every render and pick, the hand
 composites and heals, the style guide and the devlog.
 
 **Thomas Edrington:** the calls on every card, and the deck's direction. That includes the concept-first method (the
