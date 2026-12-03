@@ -34,3 +34,9 @@ repo. No image here carries embedded metadata.
 | [`minors/`](minors/) | 10-19 | The six pilot cards |
 
 The scripts used for the hand passes are in [`../tools/`](../tools/).
+
+## About the artist
+
+| Folder | Date | What it holds |
+|---|---|---|
+| [`about/`](about/) | 12-03 | Vera's self-portrait for the landing page's About section: FLUX.2 [klein] 4B, from renders of her 3D sculpt (face, throat) and an earlier self-portrait (the blazer), cropped to 480 x 640, no metadata |
