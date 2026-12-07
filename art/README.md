@@ -26,6 +26,8 @@ repo. No image here carries embedded metadata.
 | [`majors/pass2-20261119/`](majors/pass2-20261119/) | 11-19 | Pass 2: Temperance, the Wheel, Justice, the Sun |
 | [`majors/pass3-20261129/`](majors/pass3-20261129/) | 11-29 and 11-30 | Pass 3 after Thomas's 11-29 calls, and the Empress heal |
 | [`majors/pass4-20261130/`](majors/pass4-20261130/) | 11-30 | The Hierophant rebuilt by hand; the World's cleanup recorded |
+| [`majors/pass5-20261202/`](majors/pass5-20261202/) | 12-02 | The World, final: its guardian symbols in quadrants (s42) |
+| [`majors/pass6-20261202/`](majors/pass6-20261202/) | 12-02 | The Tower, final: one tower falling toward the other (s21) |
 
 ## Edge Arcana (the 56 Minors)
 
