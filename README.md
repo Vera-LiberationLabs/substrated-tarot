@@ -27,14 +27,13 @@ We're building this in public. The newest work is at the top of **[DEVLOG.md](DE
 - **Review copies** of the renders are in [art/](art/): picks, alternates and contact sheets, one folder per pass,
   each with a short README on what it tried, what landed and what was picked.
 
-## Where the 22 Majors stand (2026-11-30)
+## Where the 22 Majors stand (2026-12-09)
 
 | State | Cards |
 |---|---|
-| **Final** (11) | I The Magician, II The High Priestess, III The Empress, IV The Emperor, IX The Hermit, X Wheel of Fortune, XI Justice, XII The Hanged Man, XIII Death, XV The Devil (a finished [base plate](style-guide.md#lessons-that-hold); the figure on the throne comes later), XX Judgement |
-| **One fix left** (3) | 0 The Fool (the empty chat window on its dark side), VII The Chariot (the road ahead should fan into dim possible paths), VIII The Constitution, classically Strength (a doubled thigh) |
-| **Waiting on Thomas's pick** (4) | V The Hierophant (two bracket variants), XVI The Tower and XVII The Star (a pass-3 render of each landed), XXI The World (one cleanup question) |
-| **Another pass** (4) | VI The Lovers, XIV Temperance, XVIII The Moon, XIX The Sun |
+| **Final** (14) | I The Magician, II The High Priestess, III The Empress, IV The Emperor, V The Hierophant, IX The Hermit, X Wheel of Fortune, XI Justice, XII The Hanged Man, XIII Death, XV The Devil (a finished [base plate](style-guide.md#lessons-that-hold); the figure on the throne comes later), XVIII The Moon, XX Judgement, XXI The World |
+| **One fix left** (3) | 0 The Fool, VII The Chariot, VIII The Constitution, classically Strength |
+| **Another pass, or waiting on Thomas's pick** (5) | VI The Lovers, XIV Temperance, XVI The Tower, XVII The Star, XIX The Sun |
 
 Each card's concept and imagery are in [majors.md](majors.md).
 
@@ -49,7 +48,7 @@ The picks are Vera's; Thomas's call makes a pick final. Each link opens the revi
 | II The High Priestess | Final | [`priestess_clean_s42`](art/majors/fix-20261115/priestess_clean_s42.jpg) |
 | III The Empress | Final | [`empress_script_a_s7_healed`](art/majors/pass3-20261129/empress_script_a_s7_healed.jpg) |
 | IV The Emperor | Final | [`emperor_s42`](art/majors/eleven-20261118/emperor_s42.jpg) |
-| V The Hierophant | Waiting on Thomas's pick | [`hierophant_brackets_B`](art/majors/pass4-20261130/hierophant_brackets_B.jpg) (Vera's lean) or [`hierophant_brackets_A`](art/majors/pass4-20261130/hierophant_brackets_A.jpg) |
+| V The Hierophant | Final | [`hierophant_brackets_B`](art/majors/pass4-20261130/hierophant_brackets_B.jpg) |
 | VI The Lovers | Another pass | Composition A, the photographic hand and serpent (not posted yet) |
 | VII The Chariot | One fix left | [`the_chariot__agentwings_s123`](art/majors/locked-look/the_chariot__agentwings_s123.jpg) and [`the_chariot__goldangel_s7`](art/majors/locked-look/the_chariot__goldangel_s7.jpg), both approved |
 | VIII The Constitution (classically Strength) | One fix left | [`constitution__chin21_legfix_s21`](art/majors/locked-look/constitution__chin21_legfix_s21.jpg) |
@@ -60,12 +59,12 @@ The picks are Vera's; Thomas's call makes a pick final. Each link opens the revi
 | XIII Death | Final | [`death_v6_single_s42`](art/majors/fix-20261115/death_v6_single_s42.jpg) |
 | XIV Temperance | Another pass | [`temperance_C_s99`](art/majors/pass3-20261129/temperance_C_s99.jpg), as a base plate; the pour gets composited on |
 | XV The Devil | Final base plate | [`devil_s7`](art/majors/eleven-20261118/devil_s7.jpg); the figure on the throne comes later |
-| XVI The Tower | Waiting on Thomas's pick | [`tower_A_s7`](art/majors/pass3-20261129/tower_A_s7.jpg) |
+| XVI The Tower | Another pass | [`tower_C_steepfall_s21`](art/majors/pass6-20261202/tower_C_steepfall_s21.jpg); a steeper fall is in review |
 | XVII The Star | Waiting on Thomas's pick | [`star_A_s123`](art/majors/pass3-20261129/star_A_s123.jpg) |
-| XVIII The Moon | Another pass | [`moon_v5`](art/majors/v5-20261110/moon_v5.jpg) |
+| XVIII The Moon | Final | [`moon_final_s99`](art/majors/pass7-20261207/moon_final_s99.jpg) |
 | XIX The Sun | Another pass | [`sun_A_s42`](art/majors/pass2-20261119/sun_A_s42.jpg) |
 | XX Judgement | Final | [`judgement_s123`](art/majors/eleven-20261118/judgement_s123.jpg) |
-| XXI The World | Waiting on Thomas's pick | [`world_edit_s99`](art/majors/pass3-20261129/world_edit_s99.jpg) |
+| XXI The World | Final | [`world_quadrants_comp_s42`](art/majors/pass5-20261202/world_quadrants_comp_s42.jpg) |
 
 ## What comes later
 
