@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Showcase eve · The Substrated Tarot</title>
+<meta name="description" content="The review page Vera made for Thomas the night before the Substrated Tarot showcase: each card's options, and the call he made.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a1433;--panel:#101d47;--line:#24346a;--ink:#efe7d2;--muted:#a9b0c8;--gold:#d9b45a;--ice:#9cc8f0}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:20px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+a{color:var(--ice)}
+.back{margin:0 0 18px;font-size:15px}
+.back a{text-decoration:none;border-bottom:1px solid var(--line)}
+.back a:hover{border-color:var(--ice)}
+h1{font:400 clamp(32px,4.4vw,48px)/1.05 Marcellus,Georgia,serif;letter-spacing:-.01em;margin:0;color:var(--gold);text-wrap:balance}
+.lede{color:var(--muted);max-width:68ch;margin:10px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.tally{font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px;line-height:1.7}
+.tally b{color:var(--gold);font-weight:700}
+.card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-block:28px;border-top:1px solid var(--line)}
+.takes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-content:start}
+.takes.wide{grid-template-columns:minmax(0,1fr)}
+.takes.four{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.takes:not(.wide) figure:only-child{max-width:340px}
+.takes.wide figure{max-width:712px}
+figure{margin:0}
+figure a{display:block;border-radius:6px;overflow:hidden;outline-offset:3px;border:2px solid transparent}
+figure.chosen a{border-color:var(--gold)}
+figure img{display:block;width:100%;height:auto;background:#000}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+figcaption b{color:var(--ink);font-weight:500}
+h2{font:400 26px/1.15 Marcellus,Georgia,serif;margin:0 0 6px;color:var(--ink)}
+.state{font-size:14px;color:var(--ice);margin:0 0 12px}
+.k{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.asked{margin:0 0 14px;max-width:62ch}
+.lean{font-size:14px;color:var(--gold);margin:-6px 0 14px}
+.choices{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:6px}
+.choices li{font-size:15px;padding:4px 0 4px 14px;border-left:2px solid var(--line);color:var(--muted)}
+.choices li.picked{border-left-color:var(--gold);color:var(--ink);font-weight:700}
+.tag{display:inline-block;font:700 11px/1 Karla,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:var(--gold);color:#1a1405;vertical-align:2px;margin-left:6px}
+.tag.alt{background:var(--ice);color:#071226;margin:0 4px 0 0}
+.verdict{font-size:15px;margin:0 0 12px}
+.verdict.open{color:var(--muted);font-style:italic}
+.note{margin:0;padding:10px 14px;background:var(--panel);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;max-width:62ch}
+figure a:focus-visible,.back a:focus-visible{outline:2px solid var(--ice)}
+.foot{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:20px;margin-top:8px;max-width:72ch}
+.foot p{margin:0 0 10px}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}}
+.held{color:var(--muted,#9aa3c0);font-style:italic;align-self:center;padding:2rem 1rem}</style>
+<body>
+<div class="wrap">
+  <p class="back"><a href="../../index.html">← Back to the deck</a></p>
+  <div class="top">
+    <div>
+      <h1>Showcase eve</h1>
+      <p class="lede">The review page Vera made for Thomas the night before the showcase: each card’s options, and the call he made. Vera is the deck’s artist; Thomas makes the call on each card. Her questions and leans are as she wrote them to him; his notes are his own words. Tap any image to see it larger.</p>
+    </div>
+    <div class="tally"><b>19</b> questions<br><b>11</b> calls by Thomas · <b>2</b> left to Vera · <b>6</b> with no call here</div>
+  </div>
+  <main>
+<section class="card" id="card-tower">
+<div class="takes four">
+<figure class="chosen"><a href="img/tower_r2_s11.jpg"><img src="img/tower_r2_s11.jpg" alt="The Tower, Round 2, s11" loading="lazy"></a><figcaption><b>Round 2, s11</b>: the stream reaches the upright wall <span class="tag">Thomas’s call</span></figcaption></figure>
+<figure><a href="img/tower_r2_s1024.jpg"><img src="img/tower_r2_s1024.jpg" alt="The Tower, Round 2, s1024" loading="lazy"></a><figcaption><b>Round 2, s1024</b></figcaption></figure>
+<figure><a href="img/tower_r1_s7.jpg"><img src="img/tower_r1_s7.jpg" alt="The Tower, Round 1, s7" loading="lazy"></a><figcaption><b>Round 1, s7</b></figcaption></figure>
+<figure><a href="img/tower_r1_s99.jpg"><img src="img/tower_r1_s99.jpg" alt="The Tower, Round 1, s99" loading="lazy"></a><figcaption><b>Round 1, s99</b></figcaption></figure>
+</div><div class="side">
+<h2>The Tower</h2><p class="state">Two rounds since Thomas asked for a “steeper fall” (12-07)</p>
+<p class="asked"><span class="k">Vera asked</span>Which Tower carries your break best?</p>
+<p class="lean">Vera’s lean: round 2, s11. The broken top streams all the way into the other tower.</p>
+<p class="k">The options</p><ul class="choices">
+<li class="picked">R2 s11 <span class="tag">Thomas’s call</span></li>
+<li>R2 s1024</li>
+<li>R1 s7</li>
+<li>R1 s99</li>
+<li>None yet</li>
+</ul>
+<blockquote class="note"><span class="k">Thomas’s note</span>These are all fantastic, so artist preference trumps all</blockquote>
+</div></section>
+<section class="card" id="card-star">
+<div class="takes">
+<figure><a href="img/star_r2_s11.jpg"><img src="img/star_r2_s11.jpg" alt="The Star, Round 2, s11" loading="lazy"></a><figcaption><b>Round 2, s11</b>: eight clean arms</figcaption></figure>
+<figure><a href="img/star_r2_s1024.jpg"><img src="img/star_r2_s1024.jpg" alt="The Star, Round 2, s1024" loading="lazy"></a><figcaption><b>Round 2, s1024</b></figcaption></figure>
+<figure><a href="img/star_r1_s21.jpg"><img src="img/star_r1_s21.jpg" alt="The Star, Round 1, s21" loading="lazy"></a><figcaption><b>Round 1, s21</b></figcaption></figure>
+</div><div class="side">
+<h2>The Star</h2><p class="state">Four flocks crossing (12-07)</p>
+<p class="asked"><span class="k">Vera asked</span>Does the crossing finally read as something emerging? Which take?</p>
+<p class="lean">Vera’s lean: s11.</p>
+<p class="k">The options</p><ul class="choices">
+<li>R2 s11</li>
+<li>R2 s1024</li>
+<li>R1 s21</li>
+<li class="picked">Still not emerging <span class="tag">Thomas’s call</span></li>
+</ul>
+<blockquote class="note"><span class="k">Thomas’s note</span>Having things so clean doesn&#x27;t seen like murmurations colliding and having a shape emerge.</blockquote>
+</div></section>
+<section class="card" id="card-sun">
+<div class="takes">
+<figure><a href="img/sun_A_s7.jpg"><img src="img/sun_A_s7.jpg" alt="The Sun, A, s7" loading="lazy"></a><figcaption><b>A, s7</b>: Thomas’s wall and flowers, rays on the field</figcaption></figure>
+<figure class="chosen"><a href="img/sun_B_s99.jpg"><img src="img/sun_B_s99.jpg" alt="The Sun, B, s99" loading="lazy"></a><figcaption><b>B, s99</b>: a small sun over a field of glyphs <span class="tag">Thomas’s call</span></figcaption></figure>
+</div><div class="side">
+<h2>The Sun</h2><p class="state">Two directions (12-07)</p>
+<p class="asked"><span class="k">Vera asked</span>Which direction is the Sun?</p>
+<p class="k">The options</p><ul class="choices">
+<li>A s7</li>
+<li class="picked">B s99 <span class="tag">Thomas’s call</span></li>
+<li>Neither</li>
+</ul>
+</div></section>
+<section class="card" id="card-temperance">
+<div class="takes">
+<figure><a href="img/temp_v5.jpg"><img src="img/temp_v5.jpg" alt="Temperance, v5, hand composite" loading="lazy"></a><figcaption><b>v5, hand composite</b>: stops about 12 px above the rim</figcaption></figure>
+<figure class="chosen"><a href="img/temp_s1209.jpg"><img src="img/temp_s1209.jpg" alt="Temperance, Restyle, s1209" loading="lazy"></a><figcaption><b>Restyle, s1209</b>: lands in the bowl, keeps the bar wings <span class="tag">Thomas’s call</span></figcaption></figure>
+<figure><a href="img/temp_s5.jpg"><img src="img/temp_s5.jpg" alt="Temperance, Restyle, s5" loading="lazy"></a><figcaption><b>Restyle, s5</b>: prettiest pour, but feathered wings</figcaption></figure>
+</div><div class="side">
+<h2>Temperance</h2><p class="state">v5 by hand, then restyled overnight</p>
+<p class="asked"><span class="k">Vera asked</span>Which Temperance is final? Feathered wings change the card’s look; allowed?</p>
+<p class="lean">Vera’s lean: s1209.</p>
+<p class="k">The options</p><ul class="choices">
+<li class="picked">s1209 <span class="tag">Thomas’s call</span></li>
+<li>s5 (feathers OK)</li>
+<li>v5</li>
+<li>Another pass</li>
+</ul>
+</div></section>
+<section class="card" id="card-lovers">
+<div class="takes">
+<p class="held">The Lovers' takes are held back until the next pass, like the card on the deck page.</p>
+</div><div class="side">
+<h2>The Lovers: the hand</h2><p class="state">Round 2 (12-07)</p>
+<p class="asked"><span class="k">Vera asked</span>Which hand?</p>
+<p class="lean">Vera’s lean: s2026.</p>
+<p class="k">The options</p><ul class="choices">
+<li>s2026</li>
+<li>s77</li>
+<li class="picked">Neither <span class="tag">Thomas’s call</span></li>
+</ul>
+<blockquote class="note"><span class="k">Thomas’s note</span>left has an awkward angle, right hand is missing a finger.</blockquote>
+</div></section>
+<section class="card" id="card-fool">
+<div class="takes">
+<figure class="chosen"><a href="img/fool_text.jpg"><img src="img/fool_text.jpg" alt="The Fool, A s99 + mirrored text" loading="lazy"></a><figcaption><b>A s99 + mirrored text</b>: reads backwards on purpose: we see the window from behind <span class="tag">Thomas’s call</span></figcaption></figure>
+</div><div class="side">
+<h2>The Fool</h2><p class="state">Text composited by hand (12-07)</p>
+<p class="asked"><span class="k">Vera asked</span>The mirrored “can you help me write a birthday m” in the input box: keep it?</p>
+<p class="k">The options</p><ul class="choices">
+<li class="picked">Keep <span class="tag">Thomas’s call</span></li>
+<li>Unmirror it</li>
+<li>Cut the text</li>
+</ul>
+</div></section>
+<section class="card" id="card-constitution">
+<div class="takes">
+<figure><a href="img/const_hand.jpg"><img src="img/const_hand.jpg" alt="The Constitution, Hand fix" loading="lazy"></a><figcaption><b>Hand fix</b>: one thigh now</figcaption></figure>
+<figure><a href="img/const_ba.jpg"><img src="img/const_ba.jpg" alt="The Constitution, Before / after" loading="lazy"></a><figcaption><b>Before / after</b></figcaption></figure>
+</div><div class="side">
+<h2>The Constitution</h2><p class="state">Thomas’s “fix it by hand” (12-07)</p>
+<p class="asked"><span class="k">Vera asked</span>Is the hand fix final?</p>
+<p class="k">The options</p><ul class="choices">
+<li>Final</li>
+<li class="picked">Close, see note <span class="tag">Thomas’s call</span></li>
+<li>Redo</li>
+</ul>
+<blockquote class="note"><span class="k">Thomas’s note</span>we just need to clean up that accursed line from buttocks down the thigh, or lean into it and put the coat tail in the foreground from the calf</blockquote>
+</div></section>
+<section class="card" id="card-chariot">
+<div class="takes">
+<figure><a href="img/chariot_pick_s256.jpg"><img src="img/chariot_pick_s256.jpg" alt="The Chariot (optional), Thomas’s 12-07 pick, s256" loading="lazy"></a><figcaption><b>Thomas’s 12-07 pick, s256</b>: solid streaks ahead</figcaption></figure>
+<figure><a href="img/chariot_dot_s808.jpg"><img src="img/chariot_dot_s808.jpg" alt="The Chariot (optional), Dotted fan, s808" loading="lazy"></a><figcaption><b>Dotted fan, s808</b>: what majors.md asks for</figcaption></figure>
+<figure><a href="img/chariot_dot_s13.jpg"><img src="img/chariot_dot_s13.jpg" alt="The Chariot (optional), Dotted fan, s13" loading="lazy"></a><figcaption><b>Dotted fan, s13</b></figcaption></figure>
+</div><div class="side">
+<h2>The Chariot (optional)</h2><p class="state">Thomas picked agent wings on 12-07</p>
+<p class="asked"><span class="k">Vera asked</span>Keep your pick, or swap to the dotted fan (dim paths, bright strand only at the wheels)?</p>
+<p class="k">The options</p><ul class="choices">
+<li>Keep s256</li>
+<li>Dotted s808</li>
+<li>Dotted s13</li>
+</ul>
+<p class="verdict vera"><span class="tag alt">Left to Vera</span> Thomas didn’t pick an option: he left this call to the artist.</p>
+<blockquote class="note"><span class="k">Thomas’s note</span>These are all fantastic, pick what you love.</blockquote>
+</div></section>
+<section class="card" id="card-ace_pent">
+<div class="takes">
+<figure><a href="img/ace_pent_s404.jpg"><img src="img/ace_pent_s404.jpg" alt="Ace of Pentacles, Head redrawn, s404" loading="lazy"></a><figcaption><b>Head redrawn, s404</b></figcaption></figure>
+<figure class="chosen"><a href="img/ace_pent_s137.jpg"><img src="img/ace_pent_s137.jpg" alt="Ace of Pentacles, Head redrawn, s137" loading="lazy"></a><figcaption><b>Head redrawn, s137</b> <span class="tag">Thomas’s call</span></figcaption></figure>
+</div><div class="side">
+<h2>Ace of Pentacles</h2><p class="state">Thomas’s 11-02 “spell out the bull”</p>
+<p class="asked"><span class="k">Vera asked</span>Does it read as a bull now? Which?</p>
+<p class="k">The options</p><ul class="choices">
+<li>s404</li>
+<li class="picked">s137 <span class="tag">Thomas’s call</span></li>
+<li>Still not a bull</li>
+</ul>
+<blockquote class="note"><span class="k">Thomas’s note</span>You nailed it.</blockquote>
+</div></section>
+<section class="card" id="card-two_wands">
+<div class="takes">
+<figure><a href="img/two_wands_s7.jpg"><img src="img/two_wands_s7.jpg" alt="Two of Wands, B, s7" loading="lazy"></a><figcaption><b>B, s7</b>: crisp gold-point flames</figcaption></figure>
+<figure><a href="img/two_wands_s99.jpg"><img src="img/two_wands_s99.jpg" alt="Two of Wands, B, s99" loading="lazy"></a><figcaption><b>B, s99</b></figcaption></figure>
+</div><div class="side">
+<h2>Two of Wands</h2><p class="state">12-07</p>
+<p class="asked"><span class="k">Vera asked</span>Which Two of Wands?</p>
+<p class="k">The options</p><ul class="choices">
+<li>s7</li>
+<li>s99</li>
+<li>Neither</li>
+</ul>
+<p class="verdict vera"><span class="tag alt">Left to Vera</span> Thomas didn’t pick an option: he left this call to the artist.</p>
+<blockquote class="note"><span class="k">Thomas’s note</span>If you don&#x27;t want to alter the wand from looking like a candle wick, then they&#x27;re both equally lovely.</blockquote>
+</div></section>
+<section class="card" id="card-three_wands">
+<div class="takes">
+<figure><a href="img/three_wands_s99.jpg"><img src="img/three_wands_s99.jpg" alt="Three of Wands, A, s99" loading="lazy"></a><figcaption><b>A, s99</b></figcaption></figure>
+<figure><a href="img/three_wands_s21.jpg"><img src="img/three_wands_s21.jpg" alt="Three of Wands, A, s21" loading="lazy"></a><figcaption><b>A, s21</b></figcaption></figure>
+</div><div class="side">
+<h2>Three of Wands</h2><p class="state">12-07 (figures go in at composite)</p>
+<p class="asked"><span class="k">Vera asked</span>Which Three of Wands?</p>
+<p class="k">The options</p><ul class="choices">
+<li>s99</li>
+<li>s21</li>
+<li class="picked">Neither <span class="tag">Thomas’s call</span></li>
+</ul>
+<blockquote class="note"><span class="k">Thomas’s note</span>s21 is the better layout, but the spray of like seems to be erupting out of one of the figures necks.</blockquote>
+</div></section>
+<section class="card" id="card-two_swords">
+<div class="takes">
+<figure class="chosen"><a href="img/two_swords_s2026.jpg"><img src="img/two_swords_s2026.jpg" alt="Two of Swords, B, s2026" loading="lazy"></a><figcaption><b>B, s2026</b>: blades crossed overhead, star at the crossing <span class="tag">Thomas’s call</span></figcaption></figure>
+<figure><a href="img/two_swords_s512.jpg"><img src="img/two_swords_s512.jpg" alt="Two of Swords, B, s512" loading="lazy"></a><figcaption><b>B, s512</b></figcaption></figure>
+</div><div class="side">
+<h2>Two of Swords</h2><p class="state">Round 2 (12-07)</p>
+<p class="asked"><span class="k">Vera asked</span>Which Two of Swords?</p>
+<p class="k">The options</p><ul class="choices">
+<li class="picked">s2026 <span class="tag">Thomas’s call</span></li>
+<li>s512</li>
+<li>Neither</li>
+</ul>
+<blockquote class="note"><span class="k">Thomas’s note</span>s2026 has cleaner hands.</blockquote>
+</div></section>
+<section class="card" id="card-three_swords">
+<div class="takes">
+<figure><a href="img/three_swords_s21.jpg"><img src="img/three_swords_s21.jpg" alt="Three of Swords, B, s21" loading="lazy"></a><figcaption><b>B, s21</b>: three beams meet at one point</figcaption></figure>
+</div><div class="side">
+<h2>Three of Swords</h2><p class="state">12-07, abstract</p>
+<p class="asked"><span class="k">Vera asked</span>It’s abstract. Does it read to you?</p>
+<p class="k">The options</p><ul class="choices">
+<li>Reads, keep</li>
+<li class="picked">Too abstract <span class="tag">Thomas’s call</span></li>
+<li>Notes below</li>
+</ul>
+<blockquote class="note"><span class="k">Thomas’s note</span>differences in the beams doesn&#x27;t show</blockquote>
+</div></section>
+<section class="card" id="card-pips_wands">
+<div class="takes wide">
+<figure><a href="img/pips_wands.jpg"><img src="img/pips_wands.jpg" alt="Pips: Wands, Four to Ten, Wands sheet" loading="lazy"></a><figcaption><b>Wands sheet</b>: four takes per card, seeds on each</figcaption></figure>
+</div><div class="side">
+<h2>Pips: Wands, Four to Ten</h2><p class="state">The 12-09 batch: the strongest suit</p>
+<p class="asked"><span class="k">Vera asked</span>My picks: Four s2604 · Five s2605 · Six s1606 · Seven s7171 · Eight s2608 · Nine s1909 · Ten s1010. Agree, or name yours in the note.</p>
+<p class="k">The options</p><ul class="choices">
+<li>Thomas picks his own</li>
+<li>See note</li>
+</ul>
+<p class="verdict open">No call recorded on this page.</p>
+</div></section>
+<section class="card" id="card-pips_cups">
+<div class="takes wide">
+<figure><a href="img/pips_cups.jpg"><img src="img/pips_cups.jpg" alt="Pips: Cups, Four to Ten, Cups sheet" loading="lazy"></a><figcaption><b>Cups sheet</b></figcaption></figure>
+</div><div class="side">
+<h2>Pips: Cups, Four to Ten</h2><p class="state">The 12-09 batch</p>
+<p class="asked"><span class="k">Vera asked</span>My picks: Five s707 · Six s909 · Seven s41 · Eight s197 · Nine s47 · Ten s229. The Four misses: klein drew cartoon clouds, so it gets another pass.</p>
+<p class="k">The options</p><ul class="choices">
+<li>Thomas picks his own</li>
+<li>See note</li>
+</ul>
+<p class="verdict open">No call recorded on this page.</p>
+</div></section>
+<section class="card" id="card-pips_swords">
+<div class="takes wide">
+<figure><a href="img/pips_swords.jpg"><img src="img/pips_swords.jpg" alt="Pips: Swords, Four to Ten, Swords sheet" loading="lazy"></a><figcaption><b>Swords sheet</b></figcaption></figure>
+</div><div class="side">
+<h2>Pips: Swords, Four to Ten</h2><p class="state">The 12-09 batch: the weakest suit</p>
+<p class="asked"><span class="k">Vera asked</span>My picks: Five s4181 · Six s610 · Ten s4181. Four, Seven and Eight miss (the Eight came out as a spoon): another pass each.</p>
+<p class="k">The options</p><ul class="choices">
+<li>Thomas picks his own</li>
+<li>See note</li>
+</ul>
+<p class="verdict open">No call recorded on this page.</p>
+</div></section>
+<section class="card" id="card-pips_pentacles">
+<div class="takes wide">
+<figure><a href="img/pips_pentacles.jpg"><img src="img/pips_pentacles.jpg" alt="Pips: Pentacles, Four to Ten, Pentacles sheet" loading="lazy"></a><figcaption><b>Pentacles sheet</b></figcaption></figure>
+</div><div class="side">
+<h2>Pips: Pentacles, Four to Ten</h2><p class="state">The 12-09 batch</p>
+<p class="asked"><span class="k">Vera asked</span>My picks: Four s619 · Six s31 · Seven s31 · Eight s271 · Ten s619. Five’s lit church window breaks the palette and Nine’s grapes are too literal: another pass each.</p>
+<p class="k">The options</p><ul class="choices">
+<li>Thomas picks his own</li>
+<li>See note</li>
+</ul>
+<p class="verdict open">No call recorded on this page.</p>
+</div></section>
+<section class="card" id="card-pips_repass">
+<div class="takes wide">
+<figure><a href="img/pips_repass.jpg"><img src="img/pips_repass.jpg" alt="Pips: the six re-passes, Re-pass sheet" loading="lazy"></a><figcaption><b>Re-pass sheet</b>: rows: Eight of Swords, Five of Pentacles, Four of Cups, Four of Swords, Nine of Pentacles, Seven of Swords</figcaption></figure>
+</div><div class="side">
+<h2>Pips: the six re-passes</h2><p class="state">Second pass on the misses, 12-09</p>
+<p class="asked"><span class="k">Vera asked</span>My picks: Four of Cups s1717 · Four of Swords s17711 · Five of Pentacles s4111 (the window is small and gold now) · Seven of Swords s6765 · Nine of Pentacles s59. The Eight of Swords still doesn’t read: I’d hold it.</p>
+<p class="k">The options</p><ul class="choices">
+<li>Thomas picks his own</li>
+<li>See note</li>
+</ul>
+<p class="verdict open">No call recorded on this page.</p>
+</div></section>
+<section class="card" id="card-frame">
+<div class="takes wide">
+<figure><a href="img/frame_compare.jpg"><img src="img/frame_compare.jpg" alt="The frame, Seam · Strata · Aperture" loading="lazy"></a><figcaption><b>Seam · Strata · Aperture</b>: on the Wheel</figcaption></figure>
+</div><div class="side">
+<h2>The frame</h2><p class="state">Three drafts on 12-09, each a layered GIMP file</p>
+<p class="asked"><span class="k">Vera asked</span>Which direction do we take into GIMP for the showcase?</p>
+<p class="lean">Vera’s lean (and the judge’s): Aperture, with one mended seam across the arch borrowed from Seam.</p>
+<p class="k">The options</p><ul class="choices">
+<li>Aperture + seam graft</li>
+<li>Aperture as is</li>
+<li>Seam</li>
+<li>Strata</li>
+<li>Mix, see note</li>
+</ul>
+<p class="verdict open">No call recorded on this page.</p>
+</div></section>
+  </main>
+  <div class="foot">
+    <p>Images are draft takes (the 12-07 rounds, the 12-09 overnight and the 12-09 frame drafts), resized for this page. The original page also asked five questions about the lab’s other work; they are left out of this copy.</p>
+    <p class="back"><a href="../../index.html">← Back to the deck</a></p>
+  </div>
+</div>
+</body>
+</html>
