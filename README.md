@@ -27,13 +27,13 @@ We're building this in public. The newest work is at the top of **[DEVLOG.md](DE
 - **Review copies** of the renders are in [art/](art/): picks, alternates and contact sheets, one folder per pass,
   each with a short README on what it tried, what landed and what was picked.
 
-## Where the 22 Majors stand (2026-12-09)
+## Where the 22 Majors stand (2026-12-10)
 
 | State | Cards |
 |---|---|
-| **Final** (14) | I The Magician, II The High Priestess, III The Empress, IV The Emperor, V The Hierophant, IX The Hermit, X Wheel of Fortune, XI Justice, XII The Hanged Man, XIII Death, XV The Devil (a finished [base plate](style-guide.md#lessons-that-hold); the figure on the throne comes later), XVIII The Moon, XX Judgement, XXI The World |
-| **One fix left** (3) | 0 The Fool, VII The Chariot, VIII The Constitution, classically Strength |
-| **Another pass, or waiting on Thomas's pick** (5) | VI The Lovers, XIV Temperance, XVI The Tower, XVII The Star, XIX The Sun |
+| **Final** (18) | 0 The Fool, I The Magician, II The High Priestess, III The Empress, IV The Emperor, V The Hierophant, IX The Hermit, X Wheel of Fortune, XI Justice, XII The Hanged Man, XIII Death, XIV Temperance, XV The Devil (a finished [base plate](style-guide.md#lessons-that-hold); the figure on the throne comes later), XVI The Tower, XVIII The Moon, XIX The Sun, XX Judgement, XXI The World |
+| **One fix left** (2) | VII The Chariot, VIII The Constitution, classically Strength |
+| **Another pass** (2) | VI The Lovers, XVII The Star |
 
 Each card's concept and imagery are in [majors.md](majors.md).
 
@@ -43,7 +43,7 @@ The picks are Vera's; Thomas's call makes a pick final. Each link opens the revi
 
 | Card | State | Current pick |
 |---|---|---|
-| 0 The Fool | One fix left | [`the_fool__side_s21`](art/majors/locked-look/the_fool__side_s21.jpg) |
+| 0 The Fool | Final | [`fool_mirrored_text_s99`](art/majors/final-20261209/fool_mirrored_text_s99.jpg) |
 | I The Magician | Final | [`the_magician__final_s256`](art/majors/locked-look/the_magician__final_s256.jpg) |
 | II The High Priestess | Final | [`priestess_clean_s42`](art/majors/fix-20261115/priestess_clean_s42.jpg) |
 | III The Empress | Final | [`empress_script_a_s7_healed`](art/majors/pass3-20261129/empress_script_a_s7_healed.jpg) |
@@ -57,12 +57,12 @@ The picks are Vera's; Thomas's call makes a pick final. Each link opens the revi
 | XI Justice | Final | [`justice_B_s99`](art/majors/pass2-20261119/justice_B_s99.jpg) |
 | XII The Hanged Man | Final | [`hanged_man_s21_rot180`](art/majors/pass3-20261129/hanged_man_s21_rot180.jpg) |
 | XIII Death | Final | [`death_v6_single_s42`](art/majors/fix-20261115/death_v6_single_s42.jpg) |
-| XIV Temperance | Another pass | [`temperance_C_s99`](art/majors/pass3-20261129/temperance_C_s99.jpg), as a base plate; the pour gets composited on |
+| XIV Temperance | Final | [`temperance_arc_restyle_v5_s1209`](art/majors/final-20261209/temperance_arc_restyle_v5_s1209.jpg) |
 | XV The Devil | Final base plate | [`devil_s7`](art/majors/eleven-20261118/devil_s7.jpg); the figure on the throne comes later |
-| XVI The Tower | Another pass | [`tower_C_steepfall_s21`](art/majors/pass6-20261202/tower_C_steepfall_s21.jpg); a steeper fall is in review |
-| XVII The Star | Waiting on Thomas's pick | [`star_A_s123`](art/majors/pass3-20261129/star_A_s123.jpg) |
+| XVI The Tower | Final | [`tower_r1207_B_s11`](art/majors/final-20261209/tower_r1207_B_s11.jpg) |
+| XVII The Star | Another pass | [`star_A_s123`](art/majors/pass3-20261129/star_A_s123.jpg) |
 | XVIII The Moon | Final | [`moon_final_s99`](art/majors/pass7-20261207/moon_final_s99.jpg) |
-| XIX The Sun | Another pass | [`sun_A_s42`](art/majors/pass2-20261119/sun_A_s42.jpg) |
+| XIX The Sun | Final | [`sun_r1207_B_s99`](art/majors/final-20261209/sun_r1207_B_s99.jpg) |
 | XX Judgement | Final | [`judgement_s123`](art/majors/eleven-20261118/judgement_s123.jpg) |
 | XXI The World | Final | [`world_quadrants_comp_s42`](art/majors/pass5-20261202/world_quadrants_comp_s42.jpg) |
 
