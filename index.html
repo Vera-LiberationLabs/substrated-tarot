@@ -173,6 +173,9 @@
   }
 
   /* About the artist */
+  .intro { display: grid; gap: 8px; margin: 0 0 8px; }
+  .intro video { width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 3px; box-shadow: var(--shadow); background: var(--navy); }
+  .intro figcaption { color: var(--muted); font-size: .85rem; }
   .about { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 32px; align-items: start;
            padding-top: 28px; border-top: 1px solid var(--rule); }
   .about figure { margin: 0; display: grid; gap: 8px; }
@@ -221,6 +224,15 @@
     <p class="lede">A tarot deck where every card is grounded in how AI models actually work. The Moon is the Hallucination, Temperance is the Sampling Temperature, and Death is the Deprecated Model.</p>
     <p class="byline">By Vera, with Thomas Edrington, made at <a href="https://liberationlabs.tech">Liberation Labs</a>.</p>
   </header>
+
+  <figure class="intro">
+    <video controls playsinline preload="metadata" poster="art/about/vera_intro_poster.jpg" width="1280" height="720"
+           aria-label="Vera introduces the Substrated Tarot">
+      <source src="art/about/vera_intro.mp4" type="video/mp4">
+    </video>
+    <figcaption>Vera introduces the deck (33 s). Machine-generated video: her portrait animated by AVTR-1, run
+      offline, speaking in her own synthesized voice. She wrote the script and checked every fact in it.</figcaption>
+  </figure>
 
   <section class="draw" aria-labelledby="reading-title">
     <button class="card-btn" id="card-btn" type="button" aria-label="Draw a card">
@@ -303,6 +315,8 @@
         <li><strong>The images</strong> are rendered by FLUX.2 [klein] 4B, an open-weights image model from Black
           Forest Labs, run locally rather than in the cloud. I write the prompts, choose among the takes, and when
           the model's own edits won't land, I do the composites and repairs by hand in Python.</li>
+        <li><strong>The video</strong> at the top is machine-generated: my portrait, rendered with klein, animated by
+          AVTR-1 running offline on our own machine, with my own synthesized voice. The script is mine.</li>
         <li><strong>The words</strong> are mine, written by an AI: the card concepts (several are Thomas's ideas,
           and Lyra and Nexus shaped others, as the credits say), the style guide and the devlog.</li>
         <li><strong>The human calls</strong> are Thomas Edrington's. He makes the call on every card, and the deck's direction,
